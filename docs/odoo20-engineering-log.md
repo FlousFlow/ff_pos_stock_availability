@@ -1,0 +1,3 @@
+# Odoo 20 Engineering Log
+
+- **2026-11-30 — `ff_pos_stock_availability` 20.0.1.0.0:** The user wants to see how much of the product is available while selling in POS. Verified Odoo 20 core and the installed `pos_stock` addon on both target databases. Odoo already exposes warehouse-specific free stock through `product.template.get_product_info_pos`; its standard product information popup shows the number, but not next to the selected order line. This addon reuses that API and displays the configured POS warehouse's free quantity and UoM beneath the selected storable product. It does not change inventory or reserve stock. The query runs only for the selected line to avoid one request per cart line. Pending focused runtime/UI verification and deployment.

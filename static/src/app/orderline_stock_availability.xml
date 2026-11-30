@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="ff_pos_stock_availability.OrderlineStockAvailability">
+        <small t-if="this.stockInfo.status === 'pending'" class="text-muted d-block mt-1">
+            Loading availability…
+        </small>
+        <small t-elif="this.stockInfo.status === 'error'" class="text-warning d-block mt-1">
+            Availability unavailable
+        </small>
+        <small t-elif="this.warehouseStock" class="text-muted d-block mt-1">
+            <span>Available:</span>
+            <span class="fw-semibold ms-1"><t t-out="this.warehouseStock.free_qty"/></span>
+            <span class="ms-1"><t t-out="this.warehouseStock.uom"/></span>
+        </small>
+    </t>
+
+    <t t-name="ff_pos_stock_availability.Orderline" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//span[hasclass('text-wrap')]" position="inside">
+            <PosOrderlineStockAvailability
+                t-if="this.line.isSelected() and this.props.mode === 'display' and this.line.product_id.product_tmpl_id.is_storable"
+                line="this.line"/>
+        </xpath>
+    </t>
+</templates>
